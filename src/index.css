@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nutrilock Design System - Premium Masala E-commerce
+All colors MUST be HSL. Fonts: Poppins (headers) + Apercu (body/buttons)
+*/
+
+@layer base {
+  :root {
+    /* Milky White Base Theme */
+    --background: 0 0% 98%;
+    --foreground: 220 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 25%;
+
+    /* Shiny Orange CTAs & Buttons */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 25 100% 65%;
+
+    /* Subtle Milky Grays */
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 15% 35%;
+
+    --muted: 220 8% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 220 12% 92%;
+    --accent-foreground: 220 15% 35%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 8% 88%;
+    --input: 220 8% 92%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom Nutrilock Colors */
+    --nutrilock-orange: 25 95% 53%;
+    --nutrilock-orange-glow: 25 100% 65%;
+    --nutrilock-orange-deep: 20 85% 45%;
+    --nutrilock-cream: 35 20% 96%;
+    --nutrilock-warm-gray: 220 8% 45%;
+    --nutrilock-dark: 220 20% 15%;
+
+    /* Gradients */
+    --gradient-orange: linear-gradient(135deg, hsl(var(--nutrilock-orange)), hsl(var(--nutrilock-orange-glow)));
+    --gradient-cream: linear-gradient(180deg, hsl(var(--background)), hsl(var(--nutrilock-cream)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 30px hsl(var(--nutrilock-orange) / 0.3);
+    --shadow-card: 0 4px 20px hsl(220 8% 80% / 0.15);
+    --shadow-button: 0 8px 25px hsl(var(--nutrilock-orange) / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Shine Animation for CTAs */
+  .shine-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease-out;
+  }
+  
+  .shine-effect:hover::before {
+    left: 100%;
+  }
+
+  /* Enhanced Glow Button Animation */
+  .glow-button {
+    box-shadow: var(--shadow-button);
+    transition: var(--transition-smooth);
+    position: relative;
+  }
+  
+  .glow-button:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-3px);
+    animation: pulse-glow 1s ease-in-out;
+  }
+  
+  .glow-button:active {
+    transform: translateY(-1px);
+    transition: transform 0.1s ease-out;
+  }
+
+  /* Logo Pulse Enhanced */
+  .logo-pulse {
+    animation: float 3s ease-in-out infinite;
+    transition: var(--transition-smooth);
+  }
+  
+  .logo-pulse:hover {
+    animation: pulse-glow 1s ease-in-out;
+  }
+
+  /* Enhanced Product Card Hover */
+  .product-card {
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px hsl(220 8% 80% / 0.25);
+  }
+  
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    transition: left 0.8s ease-out;
+    z-index: 1;
+  }
+  
+  .product-card:hover::before {
+    left: 100%;
+  }
+
+  /* Enhanced Search Bar Focus */
+  .search-focus {
+    transition: var(--transition-smooth);
+  }
+  
+  .search-focus:focus {
+    box-shadow: 0 0 0 3px hsl(var(--nutrilock-orange) / 0.2);
+    border-color: hsl(var(--nutrilock-orange));
+    transform: scale(1.02);
+  }
+
+  /* Interactive Link Underlines */
+  .story-link {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .story-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: hsl(var(--nutrilock-orange));
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+  }
+  
+  .story-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  /* Hover Scale Animation */
+  .hover-scale {
+    transition: transform 0.2s ease-out;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Stagger Animation for Lists */
+  .stagger-animation > * {
+    animation: fade-in 0.6s ease-out;
+  }
+  
+  .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-animation > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Parallax Effect */
+  .parallax-slow {
+    transform: translateY(var(--scroll-y, 0px));
+  }
+}
